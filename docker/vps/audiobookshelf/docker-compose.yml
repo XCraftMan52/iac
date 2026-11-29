@@ -1,0 +1,24 @@
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3
+    container_name: audiobookshelf
+    restart: unless-stopped
+    environment:
+      - TZ=America/New_York
+    volumes:
+      - /opt/appdata/audiobookshelf/config:/config
+      - /opt/appdata/audiobookshelf/metadata:/metadata
+      - /opt/appdata/audiobookshelf/audiobooks:/audiobooks
+      - /opt/appdata/audiobookshelf/podcasts:/podcasts
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.audiobookshelf.rule=Host(`$ABS_DOMAIN_NAME`)"
+      - "traefik.http.routers.audiobookshelf.entrypoints=https"
+      - "traefik.http.routers.audiobookshelf.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.audiobookshelf.loadBalancer.server.port=80"
+
+networks:
+  proxy:
+    external: true
