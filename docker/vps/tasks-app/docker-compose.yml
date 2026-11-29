@@ -9,7 +9,6 @@ services:
       - TZ=America/New_York
     volumes:
       - /opt/appdata/tasks-app/pb_data:/pb/pb_data
-      - /opt/appdata/tasks-app/pb_public:/pb/pb_public
     networks:
       - proxy
     labels:
