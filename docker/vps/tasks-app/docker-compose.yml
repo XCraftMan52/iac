@@ -1,6 +1,6 @@
 services:
   tasks:
-    image: ghcr.io/vid131/tasks-app:latest@sha256:a844f00d63473c02b631950ad570ee63ecd5abfa5e2ef67f6a4895cf588ab9f6
+    image: ghcr.io/vid131/tasks-app:latest@sha256:17a9892b7c013bf2524cee5ee7cff563a2c742972ee756da92291e3477c0409c
     container_name: tasks-app
     restart: unless-stopped
     # Run as mwebber so the data files stay owned by him (image default is root).
