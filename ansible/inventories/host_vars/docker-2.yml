@@ -12,6 +12,7 @@ ssh_host_authorized_keys:
 extra_packages:
   - linux-firmware
 
+kernel_cmdline_extra: amdgpu.ppfeaturemask=0xfff73fff amdgpu.aspm=0 pcie_aspm=off
 # Persistent data directories created under /opt/appdata.
 appdata_dirs:
   - path: /opt/appdata/ollama

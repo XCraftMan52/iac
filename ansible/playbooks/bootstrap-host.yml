@@ -50,6 +50,18 @@
         mode: "0440"
         validate: visudo -cf %s
 
+    # --------------------------------------------------------- kernel args
+    - name: Add host-specific kernel command line arguments
+      ansible.builtin.copy:
+        dest: /etc/default/grub.d/90-iac.cfg
+        content: |
+          GRUB_CMDLINE_LINUX_DEFAULT="$GRUB_CMDLINE_LINUX_DEFAULT {{ kernel_cmdline_extra }}"
+        owner: root
+        group: root
+        mode: "0644"
+      when: kernel_cmdline_extra is defined
+      notify: Update GRUB
+
     # -------------------------------------------------------------- docker
     - name: Remove conflicting Docker packages
       ansible.builtin.apt:
@@ -182,3 +194,8 @@
         key: "{{ (ssh_common_authorized_keys + ssh_host_authorized_keys | default([])) | join('\n') }}"
         exclusive: "{{ ssh_authorized_keys_exclusive | default(false) }}"
         state: present
+
+  handlers:
+    - name: Update GRUB
+      ansible.builtin.command: update-grub
+      changed_when: true
