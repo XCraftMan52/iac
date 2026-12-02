@@ -5,7 +5,7 @@
     "docker:pinDigests",
     "helpers:pinGitHubActionDigests",
     ":dependencyDashboard",
-    ":semanticCommitsDisabled"
+    ":semanticCommits"
   ],
   "timezone": "America/New_York",
   "minimumReleaseAge": "3 days",
@@ -15,12 +15,64 @@
   },
   "packageRules": [
     {
+      "description": "Commit messages, e.g. chore(container): update image foo ( 1.2.3 → 1.2.4 )",
+      "matchUpdateTypes": ["major"],
+      "semanticCommitType": "feat",
+      "commitMessagePrefix": "{{semanticCommitType}}({{semanticCommitScope}})!:",
+      "commitMessageExtra": "( {{currentVersion}} → {{newVersion}} )",
+      "labels": ["type/major"]
+    },
+    {
+      "matchUpdateTypes": ["minor"],
+      "semanticCommitType": "feat",
+      "commitMessageExtra": "( {{currentVersion}} → {{newVersion}} )",
+      "labels": ["type/minor"]
+    },
+    {
+      "matchUpdateTypes": ["patch"],
+      "semanticCommitType": "chore",
+      "commitMessageExtra": "( {{currentVersion}} → {{newVersion}} )",
+      "labels": ["type/patch"]
+    },
+    {
+      "matchUpdateTypes": ["digest", "pin", "pinDigest"],
+      "semanticCommitType": "chore",
+      "labels": ["type/digest"]
+    },
+    {
+      "matchUpdateTypes": ["digest"],
+      "commitMessageExtra": "( {{currentDigestShort}} → {{newDigestShort}} )"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "semanticCommitScope": "container",
+      "commitMessageTopic": "image {{depName}}",
+      "addLabels": ["renovate/container"]
+    },
+    {
+      "matchManagers": ["flux"],
+      "semanticCommitScope": "flux",
+      "addLabels": ["renovate/flux"]
+    },
+    {
+      "matchManagers": ["terraform"],
+      "semanticCommitScope": "terraform",
+      "addLabels": ["renovate/terraform"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci",
+      "semanticCommitScope": "github-action",
+      "commitMessageTopic": "action {{depName}}",
+      "addLabels": ["renovate/github-action"]
+    },
+    {
       "description": "Merging to main deploys immediately, so every update is reviewed by hand",
       "matchPackageNames": ["*"],
       "automerge": false
     },
     {
-      "description": "Images built from my own repos: no waiting period",
+      "description": "Images built from my own repos: no waiting period, and committed straight to main.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [
         "ghcr.io/xcraftman52/**",
@@ -28,7 +80,10 @@
         "ghcr.io/phogent/**",
         "ghcr.io/vid131/**"
       ],
-      "minimumReleaseAge": null
+      "minimumReleaseAge": null,
+      "automerge": true,
+      "automergeType": "branch",
+      "ignoreTests": true
     },
     {
       "description": "Update multi-container apps together",
