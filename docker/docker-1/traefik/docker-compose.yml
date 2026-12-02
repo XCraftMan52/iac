@@ -35,6 +35,8 @@ services:
       - --providers.docker.watch=true
       - --providers.docker.exposedByDefault=false
       - --providers.docker.network=proxy
+      - --providers.file.directory=/dynamic
+      - --providers.file.watch=true
       - "--certificatesResolvers.dns-cloudflare.acme.email=${CLOUDFLARE_API_EMAIL}"
       - --certificatesResolvers.dns-cloudflare.acme.storage=/acme.json
       - --certificatesResolvers.dns-cloudflare.acme.dnsChallenge.provider=cloudflare
@@ -53,7 +55,7 @@ services:
         protocol: tcp
         mode: host
     volumes:
-     # - ./data/rules:/rules # file provider directory
+      - ./dynamic:/dynamic:ro
       - /opt/appdata/traefik/acme.json:/acme.json # Cert Location
      # - ./data/logs:/logs
       - /var/run/docker.sock:/var/run/docker.sock:ro
@@ -75,13 +77,11 @@ services:
       - "traefik.http.routers.pve-adams.rule=Host(`$PVE_DOMAIN_NAME`)"
       - "traefik.http.routers.pve-adams.entrypoints=https"
       - "traefik.http.routers.pve-adams.tls=true"
+      - "traefik.http.routers.pve-adams.service=pve-adams"
 
-      # Service
+      # Service (transport defined in dynamic/pve-adams.yml)
       - "traefik.http.services.pve-adams.loadbalancer.server.url=https://10.32.100.20:8006"
-      - "traefik.http.services.pve-adams.loadbalancer.serversTransport=pve-adams"
-
-      # Proxmox self-signed certificate
-      - "traefik.http.serversTransports.pve-adams.insecureSkipVerify=true"
+      - "traefik.http.services.pve-adams.loadbalancer.serversTransport=pve-adams@file"
 
        # Middleware: HTTP -> HTTPS
       - "traefik.http.middlewares.middlewares-https-redirectscheme.redirectscheme.scheme=https"

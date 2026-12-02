@@ -1,0 +1,4 @@
+http:
+  serversTransports:
+    pve-adams:
+      insecureSkipVerify: true # Proxmox serves a self-signed certificate
