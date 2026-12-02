@@ -1,6 +1,6 @@
 services:
   nathanwebber-com:
-    image: ghcr.io/xcraftman52/nathanwebber.com:latest@sha256:09da5f4b7d875fd5c546b35104e80f9c8f9dd49bb0e64ca182b0316b1a373935
+    image: ghcr.io/xcraftman52/nathanwebber.com:latest@sha256:56bd2056a44a972abf517e76f0dbaf76f3cd0f0a3b2a953781d4f8fd4e442702
     container_name: nathanwebber-com
     env_file: .env
     labels:
