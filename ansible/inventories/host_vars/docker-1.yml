@@ -11,6 +11,10 @@ ssh_host_authorized_keys:
 # Owners match what's already on the host, so bootstrap doesn't change them.
 appdata_dirs:
   - path: /opt/appdata/alloy
+  - path: /opt/appdata/hermes
+    owner: xcraftman52
+    group: xcraftman52
+    mode: "0700" # agent memories and chat history
   - path: /opt/appdata/homeassistant
   - path: /opt/appdata/immich
     owner: xcraftman52

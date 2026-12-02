@@ -1,0 +1,32 @@
+name: hermes
+
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    restart: unless-stopped
+    command: ["gateway", "run"]
+    env_file: .env
+    environment:
+      - TZ=America/New_York
+      - HERMES_UID=1000
+      - HERMES_GID=1000
+      - HERMES_DASHBOARD=1
+    volumes:
+      - /opt/appdata/hermes:/opt/data
+    networks:
+      - proxy
+    mem_limit: 4g
+    cpus: 2
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.hermes.rule=Host(`$HERMES_DOMAIN_NAME`)"
+      - "traefik.http.routers.hermes.entrypoints=https"
+      - "traefik.http.routers.hermes.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.hermes.loadbalancer.server.port=9119"
+
+networks:
+  proxy:
+    external: true
