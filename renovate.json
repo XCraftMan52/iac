@@ -78,7 +78,8 @@
         "ghcr.io/xcraftman52/**",
         "ghcr.io/webber-lights/**",
         "ghcr.io/phogent/**",
-        "ghcr.io/vid131/**"
+        "ghcr.io/vid131/**",
+        "ghcr.io/Tulpe-Lodge/**"
       ],
       "minimumReleaseAge": null,
       "automerge": true,
