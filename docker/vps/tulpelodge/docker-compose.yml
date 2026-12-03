@@ -1,0 +1,28 @@
+services:
+  tulpelodge:
+    image: ghcr.io/tulpe-lodge/tulpelodge.org:latest@sha256:7c8e06b0546a991a0467aa65c062c02210141b4a9a036ed7876f5fcf3476aeb1
+    container_name: tulpelodge
+    restart: unless-stopped
+    environment:
+      TZ: America/New_York
+      GMAIL_SMTP_HOST: ${GMAIL_SMTP_HOST:-smtp.gmail.com}
+      GMAIL_SMTP_PORT: ${GMAIL_SMTP_PORT:-465}
+      GMAIL_SMTP_USER: ${GMAIL_SMTP_USER:-forms@tulpelodge.org}
+      GMAIL_SMTP_APP_PASSWORD: ${GMAIL_SMTP_APP_PASSWORD:?Gmail app password required}
+      FORM_FROM_EMAIL: ${FORM_FROM_EMAIL:-}
+      CONTACT_TO_EMAIL: ${CONTACT_TO_EMAIL:?contact form recipients required}
+      ELECTIONS_TO_EMAIL: ${ELECTIONS_TO_EMAIL:?unit election form recipients required}
+    networks:
+      - proxy
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.tulpelodge.rule=Host(`$TULPE_DOMAIN_NAME`)"
+      - "traefik.http.routers.tulpelodge.entrypoints=https"
+      - "traefik.http.routers.tulpelodge.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.tulpelodge.loadBalancer.server.port=3000"
+
+networks:
+  proxy:
+    external: true
