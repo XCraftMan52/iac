@@ -14,6 +14,8 @@ services:
       - HERMES_DASHBOARD=1
     volumes:
       - /opt/appdata/hermes:/opt/data
+      # Runs as root at every start; installs extra packages such as Opus.
+      - ./cont-init/50-extra-packages:/etc/cont-init.d/50-extra-packages:ro
     networks:
       - proxy
     mem_limit: 4g

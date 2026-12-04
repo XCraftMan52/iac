@@ -1,0 +1,17 @@
+#!/bin/sh
+# Discord voice needs Opus, which the image doesn't include. Packages installed
+# in the container are lost when it's recreated, so reinstall at every start.
+# Add more Debian packages to the list as needed.
+PACKAGES="libopus0"
+
+missing=""
+for p in $PACKAGES; do
+  dpkg -s "$p" >/dev/null 2>&1 || missing="$missing $p"
+done
+[ -z "$missing" ] && exit 0
+
+echo "[extra-packages] installing:$missing"
+# Never block startup: Hermes still runs without these, just without voice.
+apt-get update -qq && apt-get install -y -qq --no-install-recommends $missing \
+  || echo "[extra-packages] install failed; continuing without:$missing"
+exit 0
