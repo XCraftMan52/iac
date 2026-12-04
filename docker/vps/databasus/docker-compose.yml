@@ -1,0 +1,54 @@
+name: databasus
+
+services:
+  databasus:
+    container_name: databasus
+    image: ghcr.io/databasus/databasus:v3.75.0
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - /opt/appdata/databasus:/databasus-data
+    healthcheck:
+      test: ["CMD", "databasus", "healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+    networks:
+      - proxy # Traefik, and outbound access to backup storage
+      - authentik
+      - grafana
+      - infisical
+      - pterodactyl
+      - uptime-kuma
+      - vaultwarden
+      - webtrees
+    security_opt:
+      - no-new-privileges:true
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.databasus.rule=Host(`$DATABASUS_DOMAIN_NAME`)"
+      - "traefik.http.routers.databasus.entrypoints=https"
+      - "traefik.http.routers.databasus.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.databasus.loadbalancer.server.port=4005"
+
+networks:
+  proxy:
+    external: true
+  authentik:
+    external: true
+  grafana:
+    external: true
+  infisical:
+    name: infisical_infisical
+    external: true
+  pterodactyl:
+    external: true
+  uptime-kuma:
+    external: true
+  vaultwarden:
+    name: vaultwarden_internal
+    external: true
+  webtrees:
+    name: webtrees_webtrees
+    external: true
