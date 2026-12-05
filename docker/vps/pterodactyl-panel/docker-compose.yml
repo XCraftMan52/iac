@@ -21,7 +21,7 @@ services:
     networks:
       - pterodactyl
   panel:
-    image: ghcr.io/pterodactyl/panel:v1.12.4@sha256:9fa0023ccba0f56b27a8839e33dea3cfe60fd559f8ac689fd758e24ce6420448
+    image: ghcr.io/pterodactyl/panel:v1.15.3@sha256:c097d0989a21a1b453950b1544c670405976069fb6ecdbd45fddf8a2af4aaa9e
     container_name: "pterodactyl-panel"
     restart: always
     depends_on:
