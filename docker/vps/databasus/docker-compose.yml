@@ -3,7 +3,7 @@ name: databasus
 services:
   databasus:
     container_name: databasus
-    image: ghcr.io/databasus/databasus:v3.75.0@sha256:84ffc6b9f1d99d8caf353585d1003a7ae7416dad5f218b69320a9ed175fd3a70
+    image: ghcr.io/databasus/databasus:v3.76.0@sha256:002ce162917e88b7341d09f2b980650aeb58b01e5aed25dee5ba107e6213e8fd
     restart: unless-stopped
     env_file: .env
     volumes:
