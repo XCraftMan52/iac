@@ -38,7 +38,7 @@ services:
       - "traefik.http.middlewares.rackula-auth.basicauth.users=$RACULA_PASS"
 
   rackula-api:
-    image: ghcr.io/rackulalives/rackula-api:26.10.1@sha256:dc72bfa7319570620cee0bf6a6b7b3719a381b749facebf19f83748d0e7cdd12
+    image: ghcr.io/rackulalives/rackula-api:26.11.1@sha256:9158fed60549b49a61e89569501502ff5d25803ea6be8ef35c48e60ebc4f3249
     container_name: rackula-api
     environment:
       - DATA_DIR=/data
