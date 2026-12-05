@@ -15,7 +15,7 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MARIADB_AUTO_UPGRADE: "1"
   cache:
-    image: redis:8.8-alpine@sha256:1273af45b299d2b8b60d0e400d90aa6c2c5b1794f01d6a7ca60ff3ba6e65efb5
+    image: redis:8.12-alpine@sha256:cce4ac3b0869ce89ce9e94fab437f323cf825e1fb66c42d4388f3068b94a46e1
     restart: always
     container_name: "pterodactyl-cache"
     networks:
