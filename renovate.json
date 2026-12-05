@@ -93,9 +93,11 @@
       "groupName": "immich"
     },
     {
+      "description": "authentik refuses to skip a release (2026.5 -> 2026.11 fails); propose each one separately",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/goauthentik/**"],
-      "groupName": "authentik"
+      "groupName": "authentik",
+      "separateMultipleMinor": true
     },
     {
       "matchDatasources": ["docker"],
