@@ -1,6 +1,6 @@
 services:
   wings:
-    image: ghcr.io/pterodactyl/wings:v1.12.3@sha256:9468d80545ec4a76712b5bdc862b4478573ca8ef7fd892af4665659f1de469a5
+    image: ghcr.io/pterodactyl/wings:v1.13.6@sha256:bcd3c2f4db91f7c52fa2721ffdcf1701eeaafb0350a1aba2cae23c084b37b1a7
     restart: always
     container_name: pterodactyl-wings
     networks:
