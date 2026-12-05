@@ -2,7 +2,7 @@ name: ollama
 
 services:
   ollama:
-    image: ollama/ollama:rocm@sha256:85b3c895222b1ddc9d63c40b20fc74f37a37593dcbbdfbf28910a925e43ead00
+    image: ollama/ollama:rocm@sha256:5e20dfeafab8bb7ff7990bfaf9abbcb8def9126be4f276f4fcbc48d03eb6fd18
     container_name: ollama
     restart: unless-stopped
     # RX 7600 passed through from Proxmox (see terraform/docker-2.tf).
