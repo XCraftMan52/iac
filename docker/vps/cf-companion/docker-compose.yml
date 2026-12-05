@@ -1,7 +1,7 @@
 services:
   cf-companion:
       container_name: cf-companion
-      image: ghcr.io/tiredofit/docker-traefik-cloudflare-companion:latest@sha256:c6a6ed120d44af7d0d7e4f961894fa40c36b33f90dc2d453a2a6005ff81bf7c7
+      image: ghcr.io/tiredofit/docker-traefik-cloudflare-companion:latest@sha256:a45ed9b088a230de7577d0d9fd1c241b663aaec8424d73362946fbc61c172d79
       restart: always
       security_opt:
         - no-new-privileges:true
