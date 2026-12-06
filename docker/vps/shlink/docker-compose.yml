@@ -1,0 +1,76 @@
+services:
+  shlink:
+    image: shlinkio/shlink:5.1.9@sha256:248d38c8d7fdba90d9e0c3c7ea9e73ef73ec9f54f7f46faf8f369153cc889aab
+    container_name: shlink
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - proxy
+      - shlink
+    depends_on:
+      shlink-postgres:
+        condition: service_healthy
+    environment:
+      - DEFAULT_DOMAIN=$SHLINK_DOMAIN_NAME
+      - IS_HTTPS_ENABLED=true
+      - DB_DRIVER=postgres
+      - DB_HOST=shlink-postgres
+      - DB_NAME=$POSTGRES_DB
+      - DB_USER=$POSTGRES_USER
+      - DB_PASSWORD=$POSTGRES_PASSWORD
+      - INITIAL_API_KEY
+      - GEOLITE_LICENSE_KEY
+      - TIMEZONE=America/New_York
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.shlink.rule=Host(`$SHLINK_DOMAIN_NAME`) || Host(`$SHLINK_WEBBERLIGHTS_DOMAIN_NAME`)"
+      - "traefik.http.routers.shlink.entrypoints=https"
+      - "traefik.http.routers.shlink.tls.certresolver=dns-cloudflare"
+      - "traefik.http.services.shlink.loadbalancer.server.port=8080"
+
+  shlink-web-client:
+    image: shlinkio/shlink-web-client:4.9.1@sha256:732c291bcc099d6ff51038bcfba374be87494fa2916683a44d3135ea57cbe935
+    container_name: shlink-web-client
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - proxy
+    environment:
+      - SHLINK_SERVER_NAME=Shlink
+      - SHLINK_SERVER_URL=https://$SHLINK_DOMAIN_NAME
+      - SHLINK_SERVER_API_KEY=$INITIAL_API_KEY
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.shlink-web.rule=Host(`$SHLINK_WEB_DOMAIN_NAME`)"
+      - "traefik.http.routers.shlink-web.entrypoints=https"
+      - "traefik.http.routers.shlink-web.tls.certresolver=dns-cloudflare"
+      - "traefik.http.routers.shlink-web.middlewares=shlink-web-auth"
+      - "traefik.http.middlewares.shlink-web-auth.basicauth.users=$SHLINK_WEB_PASS"
+      - "traefik.http.services.shlink-web.loadbalancer.server.port=8080"
+
+  shlink-postgres:
+    image: postgres:17.12-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    container_name: shlink-postgres
+    restart: unless-stopped
+    networks:
+      - shlink
+    environment:
+      - POSTGRES_DB
+      - POSTGRES_USER
+      - POSTGRES_PASSWORD
+    volumes:
+      - /opt/appdata/shlink-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 5
+
+networks:
+  shlink:
+    internal: true
+  proxy:
+    external: true
