@@ -1,3 +1,5 @@
+# `server: docker` is the VPS (via socket-proxy). Home-lab services (docker-1,
+# docker-2, Pis, Proxmox) are links only: Homepage can't see those Docker hosts.
 - Admin:
     - Pterodactyl Panel:
         icon: pterodactyl.png
@@ -8,12 +10,46 @@
             type: pterodactyl
             url: "{{HOMEPAGE_VAR_PTERODACTYL_URL}}"
             key: "{{HOMEPAGE_VAR_PTERODACTYL_API_KEY}}"
+    - Pterodactyl Wings:
+        icon: pterodactyl.png
+        container: pterodactyl-wings
+        server: docker
+        description: Game server node
     - Vaultwarden:
         icon: vaultwarden.png
         href: "{{HOMEPAGE_VAR_VAULTWARDEN_URL}}"
         container: vaultwarden
         server: docker
         description: Password Management
+    - Authentik:
+        icon: authentik.svg
+        href: "{{HOMEPAGE_VAR_AUTHENTIK_URL}}"
+        container: authentik-server
+        server: docker
+        description: Single sign-on
+    - Infisical:
+        icon: infisical.svg
+        href: "{{HOMEPAGE_VAR_INFISICAL_URL}}"
+        container: infisical-backend
+        server: docker
+        description: Secrets
+    - Databasus:
+        icon: databasus.svg
+        href: "{{HOMEPAGE_VAR_DATABASUS_URL}}"
+        container: databasus
+        server: docker
+        description: Database backups
+    - Shlink:
+        icon: shlink.png
+        href: "{{HOMEPAGE_VAR_SHLINK_URL}}"
+        container: shlink
+        server: docker
+        description: URL Shortener
+    - Tasks:
+        icon: mdi-checkbox-marked-outline
+        href: "{{HOMEPAGE_VAR_TASKS_URL}}"
+        container: tasks-app
+        server: docker
 - Containers:
     - Portainer:
         icon: portainer.svg
@@ -26,6 +62,17 @@
             url: "{{HOMEPAGE_VAR_PORTAINER_URL}}"
             env: 1
             key: "{{HOMEPAGE_VAR_PORTAINER_API_KEY}}"
+    - Renovate:
+        icon: renovate.svg
+        href: https://developer.mend.io
+        container: renovate
+        server: docker
+        description: Dependency updates
+    - Socket Proxy:
+        icon: docker.svg
+        container: socket-proxy
+        server: docker
+        description: Read-only Docker API
 - Monitoring:
     - Grafana:
         icon: grafana.svg
@@ -56,11 +103,73 @@
         widget:
             type: traefik
             url: "{{HOMEPAGE_VAR_TRAEFIK_URL}}"
+    - Traefik (home):
+        icon: traefik.png
+        href: "{{HOMEPAGE_VAR_TRAEFIK_HOME_URL}}"
+        description: docker-1
     - Uptime Kuma:
         icon: uptime-kuma.svg
         container: uptime-kuma
         server: docker
         href: "{{HOMEPAGE_VAR_UPTIME_KUMA_URL}}"
+    - Cloudflare Companion:
+        icon: cloudflare.svg
+        container: cf-companion
+        server: docker
+        description: DNS records from Traefik labels
+    - Technitium (dns01):
+        icon: technitium.svg
+        href: "{{HOMEPAGE_VAR_DNS01_URL}}"
+        description: rpi5-01
+    - Technitium (dns02):
+        icon: technitium.svg
+        href: "{{HOMEPAGE_VAR_DNS02_URL}}"
+        description: rpi5-02
+    - UniFi Network:
+        icon: unifi.svg
+        href: "{{HOMEPAGE_VAR_UNIFI_NETWORK_URL}}"
+        widget:
+            type: unifi
+            url: "{{HOMEPAGE_VAR_UNIFI_NETWORK_URL}}"
+            username: "{{HOMEPAGE_VAR_UNIFI_NETWORK_USERNAME}}"
+            password: "{{HOMEPAGE_VAR_UNIFI_NETWORK_PASSWORD}}"
+    - UniFi Protect:
+        icon: mdi-cctv
+        href: "{{HOMEPAGE_VAR_UNIFI_PROTECT_URL}}"
+- Home Lab:
+    - Proxmox:
+        icon: proxmox.svg
+        href: "{{HOMEPAGE_VAR_PROXMOX_URL}}"
+        description: adams
+    - Home Assistant:
+        icon: home-assistant.svg
+        href: "{{HOMEPAGE_VAR_HOMEASSISTANT_URL}}"
+        description: docker-1
+    - Open WebUI:
+        icon: open-webui.svg
+        href: "{{HOMEPAGE_VAR_OPENWEBUI_URL}}"
+        description: docker-1, models on docker-2
+    - Hermes:
+        icon: mdi-robot-outline
+        href: "{{HOMEPAGE_VAR_HERMES_URL}}"
+        description: Jarvis (docker-1)
+    - Ollama:
+        icon: ollama.svg
+        description: docker-2 GPU (API only)
+- Media:
+    - Jellyfin:
+        icon: jellyfin.svg
+        href: "{{HOMEPAGE_VAR_JELLYFIN_URL}}"
+        description: docker-1
+    - Immich:
+        icon: immich.svg
+        href: "{{HOMEPAGE_VAR_IMMICH_URL}}"
+        description: docker-1, ML on docker-2
+    - Audiobookshelf:
+        icon: audiobookshelf.svg
+        href: "{{HOMEPAGE_VAR_AUDIOBOOKSHELF_URL}}"
+        container: audiobookshelf
+        server: docker
 - Storage:
     - synologyNas:
         icon: synology.svg
@@ -72,35 +181,50 @@
         server: docker
         href: "{{HOMEPAGE_VAR_RACKULA_URL}}"
 - Websites:
-    - {{HOMEPAGE_VAR_WEBSITE_1_NAME}}:
-        icon: "{{HOMEPAGE_VAR_WEBSITE_1_ICON}}"
-        href: "{{HOMEPAGE_VAR_WEBSITE_1_URL}}"
-        container: "{{HOMEPAGE_VAR_WEBSITE_1_CONTAINER}}"
+    - Webber Lights:
+        icon: "{{HOMEPAGE_VAR_WEBBERLIGHTS_URL}}/favicon.ico"
+        href: "{{HOMEPAGE_VAR_WEBBERLIGHTS_URL}}"
+        container: webberlights
         server: docker
-    - {{HOMEPAGE_VAR_WEBSITE_2_NAME}}:
-        icon: "{{HOMEPAGE_VAR_WEBSITE_2_ICON}}"
-        href: "{{HOMEPAGE_VAR_WEBSITE_2_URL}}"
-        container: "{{HOMEPAGE_VAR_WEBSITE_2_CONTAINER}}"
+    - Troop 711:
+        icon: "{{HOMEPAGE_VAR_TROOP711_URL}}/favicon.ico"
+        href: "{{HOMEPAGE_VAR_TROOP711_URL}}"
+        container: troop711
         server: docker
-    - {{HOMEPAGE_VAR_WEBSITE_3_NAME}}:
-        icon: "{{HOMEPAGE_VAR_WEBSITE_3_ICON}}"
-        href: "{{HOMEPAGE_VAR_WEBSITE_3_URL}}"
-        container: "{{HOMEPAGE_VAR_WEBSITE_3_CONTAINER}}"
+    - Tulpe Lodge:
+        icon: "{{HOMEPAGE_VAR_TULPELODGE_URL}}/favicon.ico"
+        href: "{{HOMEPAGE_VAR_TULPELODGE_URL}}"
+        container: tulpelodge
         server: docker
-    - {{HOMEPAGE_VAR_WEBSITE_4_NAME}}:
-        icon: "{{HOMEPAGE_VAR_WEBSITE_4_ICON}}"
-        href: "{{HOMEPAGE_VAR_WEBSITE_4_URL}}"
-        container: "{{HOMEPAGE_VAR_WEBSITE_4_CONTAINER}}"
-        server: docker
-    - {{HOMEPAGE_VAR_WEBSITE_5_NAME}}:
-        icon: "{{HOMEPAGE_VAR_WEBSITE_5_ICON}}"
-        href: "{{HOMEPAGE_VAR_WEBSITE_5_URL}}"
-        container: "{{HOMEPAGE_VAR_WEBSITE_5_CONTAINER}}"
+    - Personal Portfolio:
+        icon: "{{HOMEPAGE_VAR_PORTFOLIO_URL}}/favicon.ico"
+        href: "{{HOMEPAGE_VAR_PORTFOLIO_URL}}"
+        container: portfolio-website
         server: docker
     - LittleLink:
-        icon: "{{HOMEPAGE_VAR_LITTLELINK_ICON}}"
+        icon: littlelink-custom.svg
         href: "{{HOMEPAGE_VAR_LITTLELINK_URL}}"
         container: lucas-littlelink-server
+        server: docker
+    - Michael Webber Blog:
+        icon: "{{HOMEPAGE_VAR_MWEBBER_BLOG_URL}}/favicon.ico"
+        href: "{{HOMEPAGE_VAR_MWEBBER_BLOG_URL}}"
+        container: mwebber-blog
+        server: docker
+    - Meghan Witt:
+        icon: "{{HOMEPAGE_VAR_MEGHANWITT_URL}}/favicon.ico"
+        href: "{{HOMEPAGE_VAR_MEGHANWITT_URL}}"
+        container: meghanwitt-com
+        server: docker
+    - Nathan Webber:
+        icon: "{{HOMEPAGE_VAR_NATHANWEBBER_URL}}/favicon.ico"
+        href: "{{HOMEPAGE_VAR_NATHANWEBBER_URL}}"
+        container: nathanwebber-com
+        server: docker
+    - Webber Family Tree:
+        icon: webtrees.svg
+        href: "{{HOMEPAGE_VAR_WEBTREES_URL}}"
+        container: webtrees
         server: docker
 - Other:
     - GitHub:
