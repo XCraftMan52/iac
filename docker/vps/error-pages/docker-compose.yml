@@ -1,0 +1,31 @@
+services:
+  error-pages:
+    image: ghcr.io/xcraftman52/landing-pages:latest
+    container_name: error-pages
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /app/.next/cache:uid=1001,gid=1001,size=10M
+      - /tmp:size=5M
+    environment:
+      - NEXT_TELEMETRY_DISABLED=1
+    networks:
+      - proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.error-pages.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.error-pages.priority=1"
+      - "traefik.http.routers.error-pages.entrypoints=https"
+      - "traefik.http.routers.error-pages.tls=true"
+      - "traefik.http.services.error-pages.loadbalancer.server.port=3000"
+      - "traefik.http.middlewares.error-pages.errors.status=404"
+      - "traefik.http.middlewares.error-pages.errors.service=error-pages"
+      - "traefik.http.middlewares.error-pages.errors.query=/404"
+
+networks:
+  proxy:
+    external: true
