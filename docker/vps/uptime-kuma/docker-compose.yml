@@ -5,7 +5,7 @@ services:
     networks:
     - proxy
     - uptime-kuma
-    - socket_proxy
+    # - socket_proxy
     security_opt:
     - no-new-privileges:true
     restart: always
@@ -44,5 +44,5 @@ networks:
     name: uptime-kuma
   proxy:
     external: true
-  socket_proxy:
-    external: true
+  # socket_proxy:
+  #   external: true
