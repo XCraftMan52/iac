@@ -2,14 +2,15 @@
 
 loki.write "default" {
 	endpoint {
-		url = "https://loki.lucaswebber.dev/loki/api/v1/push"
+		// Same Docker network as Loki, so skip Traefik and its Authentik login.
+		url = "http://loki:3100/loki/api/v1/push"
 	}
 	external_labels = {}
 }
 
 prometheus.remote_write "default" {
   endpoint {
-    url = "https://prometheus.lucaswebber.dev/api/v1/write"
+    url = "http://prometheus:9090/api/v1/write"
   }
 }
 

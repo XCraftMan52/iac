@@ -53,6 +53,7 @@ services:
       - "traefik.http.routers.api.entryPoints=https"
       - "traefik.http.routers.api.rule=Host(`$TRAEFIK_DOMAIN_NAME`)"
       - "traefik.http.routers.api.service=api@internal"
+      - "traefik.http.routers.api.middlewares=authentik@docker"
     networks:
       - proxy
       - socket_proxy

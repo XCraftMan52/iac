@@ -3,6 +3,12 @@
 loki.write "default" {
   endpoint {
     url = "https://loki.lucaswebber.dev/loki/api/v1/push"
+
+    // Authentik service account; the forward-auth outpost accepts basic auth.
+    basic_auth {
+      username = sys.env("ALLOY_PUSH_USER")
+      password = sys.env("ALLOY_PUSH_TOKEN")
+    }
   }
 
   external_labels = {
@@ -13,6 +19,11 @@ loki.write "default" {
 prometheus.remote_write "default" {
   endpoint {
     url = "https://prometheus.lucaswebber.dev/api/v1/write"
+
+    basic_auth {
+      username = sys.env("ALLOY_PUSH_USER")
+      password = sys.env("ALLOY_PUSH_TOKEN")
+    }
   }
 }
 
