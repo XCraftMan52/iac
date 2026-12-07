@@ -1,6 +1,6 @@
 services:
   error-pages:
-    image: ghcr.io/xcraftman52/landing-pages:latest
+    image: ghcr.io/xcraftman52/landing-pages:latest@sha256:453166a571a8d27fc9d007414c2dd0e2d1ce676ac85c6097b962fe02ab24e0a7
     container_name: error-pages
     restart: unless-stopped
     read_only: true
