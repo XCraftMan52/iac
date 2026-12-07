@@ -21,7 +21,6 @@ services:
 
       - --api=true
       - --api.dashboard=true
-      - --api.insecure=true
       - --log=true
       #- --log.filePath=/logs/traefik.log
       - --log.level=INFO # (Default: error) DEBUG, INFO, WARN, ERROR, FATAL, PANIC

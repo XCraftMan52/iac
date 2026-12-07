@@ -15,7 +15,6 @@ services:
       - --entryPoints.https.address=:443
       - --entrypoints.https.http.tls.certresolver=dns-cloudflare
       - --api=true
-      - --api.insecure=true
       - --api.dashboard=true
       - --log=true
       # - --log.filePath=/logs/traefik.log
