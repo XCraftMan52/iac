@@ -5,12 +5,12 @@ services:
     networks:
     - proxy
     - uptime-kuma
+    - socket_proxy
     security_opt:
     - no-new-privileges:true
     restart: always
     volumes:
       - /opt/appdata/uptime-kuma:/app/data
-      - /var/run/docker.sock:/var/run/docker.sock
     environment:
       - UPTIME_KUMA_DB_TYPE
       - UPTIME_KUMA_DB_HOSTNAME
@@ -43,4 +43,6 @@ networks:
   uptime-kuma:
     name: uptime-kuma
   proxy:
+    external: true
+  socket_proxy:
     external: true
