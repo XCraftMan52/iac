@@ -73,7 +73,7 @@
       "automerge": false
     },
     {
-      "description": "Images built from my own repos: no waiting period, and committed straight to main.",
+      "description": "Images built from my own repos: no waiting period, no PR limits, and committed straight to main.",
       "matchDatasources": ["docker"],
       "matchPackageNames": [
         "ghcr.io/xcraftman52/**",
@@ -85,7 +85,9 @@
       "minimumReleaseAge": null,
       "automerge": true,
       "automergeType": "branch",
-      "ignoreTests": true
+      "ignoreTests": true,
+      "prHourlyLimit": 0,
+      "branchConcurrentLimit": 0
     },
     {
       "description": "Update multi-container apps together",
