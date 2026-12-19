@@ -1,6 +1,6 @@
 services:
   meghanwitt-com:
-    image: ghcr.io/xcraftman52/meghanwitt-com:latest@sha256:6b7f66fd1ab8306977795a3df8a598d78519317f75f2005b2ecab9ad428a3bcc
+    image: ghcr.io/xcraftman52/meghanwitt-com:latest@sha256:c0fbdd3b458ba7b030810376c4d69b6f59311bad82485fb633985f7b40924b59
     container_name: meghanwitt-com
     env_file: .env
     labels:
