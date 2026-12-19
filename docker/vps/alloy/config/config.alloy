@@ -105,12 +105,18 @@ scrape_interval = "15s"
 prometheus.exporter.cadvisor "dockermetrics" {
   docker_host = "unix:///var/run/docker.sock"
   storage_duration = "5m"
+  docker_only = true
+  disabled_metrics = [
+    "advtcp", "cpuLoad", "cpu_topology", "cpuset", "disk", "hugetlb",
+    "memory_numa", "percpu", "process", "referenced_memory", "resctrl",
+    "sched", "tcp", "udp",
+  ]
 }
 
 prometheus.scrape "dockermetrics" {
   targets    = prometheus.exporter.cadvisor.dockermetrics.targets
   forward_to = [ prometheus.remote_write.default.receiver ]
-  scrape_interval = "10s"
+  scrape_interval = "30s"
 }
 
 //!SECTION
