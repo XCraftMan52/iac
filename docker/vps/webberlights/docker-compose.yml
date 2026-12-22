@@ -5,7 +5,7 @@ services:
       security_opt:
       - no-new-privileges:true
       restart: always
-      image: ghcr.io/webber-lights/webberlights.com:latest@sha256:1a5432a2000e3ff101717ca1fc24d4771c5b4389bfa0b475b5a642356df93b38
+      image: ghcr.io/webber-lights/webberlights.com:latest@sha256:260f33ab7a24c6fbe3ce98c41c46791af431f2ccc939c0251239530681f98a97
       container_name: webberlights
       environment:
           - FPP_URL
