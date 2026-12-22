@@ -1,6 +1,6 @@
 services:
   troop711:
-    image: ghcr.io/xcraftman52/troop711:latest@sha256:6af4344bf6d3b5eebb0305280d4551c5d5d4441418c9c7e32af625864f20f9b9
+    image: ghcr.io/xcraftman52/troop711:latest@sha256:84ea7650639ec2a4a6c5cb6531ce8428eaeb0359fe9e49d8ccb456d8b1865ad3
     container_name: troop711
     networks:
       - proxy
