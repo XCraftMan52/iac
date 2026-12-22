@@ -1,6 +1,6 @@
 services:
   tulpelodge:
-    image: ghcr.io/tulpe-lodge/tulpelodge.org:latest@sha256:739f252f0eb4a75f5e1e47934bd07bccad483321a293f31a48a3a3705011b56e
+    image: ghcr.io/tulpe-lodge/tulpelodge.org:latest@sha256:3aa7cec1bd7e1b266060af9dbd6d4d5093c2b016b92dc20edc6cfa890457c39d
     container_name: tulpelodge
     restart: unless-stopped
     environment:
