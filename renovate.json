@@ -11,13 +11,6 @@
   "timezone": "America/New_York",
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
-  "hostRules": [
-    {
-      "matchHost": "ghcr.io",
-      "concurrentRequestLimit": 2,
-      "maxRequestsPerSecond": 2
-    }
-  ],
   "flux": {
     "managerFilePatterns": ["/^kubernetes/.+\\.ya?ml$/"]
   },

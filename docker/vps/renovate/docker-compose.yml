@@ -25,6 +25,10 @@ services:
       # Renovate CLI configuration options
       
       RENOVATE_REPOSITORY_CACHE: true # Enable repository cache to speed up subsequent jobs on a repo
+      # Tag lists from non-Docker Hub registries (ghcr.io) are only cached with this on; without it every
+      # run re-lists all ~100k immich tags and GHCR answers 429
+      RENOVATE_CACHE_PRIVATE_PACKAGES: true
+      RENOVATE_CACHE_TTL_OVERRIDE: '{"datasource-docker-tags": 360, "datasource-docker-releases-v2": 360}' # minutes
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.renovate.rule=Host(`$RENOVATE_DOMAIN_NAME`)"
