@@ -11,6 +11,8 @@ services:
       - /mnt/nas/immich:/usr/src/app/upload
       - /mnt/photos:/mnt/photos:ro # Family Photosß
       - /etc/localtime:/etc/localtime:ro
+      # v4 cache; Immich wants it on fast local storage, not the NAS
+      - /opt/appdata/immich/cache:/cache
     env_file:
       - .env
     environment:
