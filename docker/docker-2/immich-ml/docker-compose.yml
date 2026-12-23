@@ -5,7 +5,7 @@ services:
     container_name: immich_machine_learning
     # Keep the version in step with immich-server on docker-1; Renovate updates
     # both in the same "immich" group.
-    image: ghcr.io/immich-app/immich-machine-learning:v3.4.3-rocm@sha256:eb784835a76b23966d614c74463f16a3b13a8527d8e50aaf56748b36c4135361
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1-rocm@sha256:a70cb3266184739a9c7fda6f3cdbb3be5eb3806c0990892034850de8081b69a3
     restart: always
     devices:
       - /dev/kfd:/dev/kfd
