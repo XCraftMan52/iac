@@ -1,7 +1,7 @@
 services:
   webtrees:
     container_name: webtrees
-    image: nathanvaughn/webtrees:2.2.6@sha256:a3f83765ba8eafe43f6e18e31041f716c4ef85cf2e3349fea60f04ad40fb6cfd
+    image: nathanvaughn/webtrees:2.2.6@sha256:5445012c84ad39e449daae4b252a5e31675fff5606df344f76c6c131d352ebef
     networks:
       - proxy
       - webtrees
