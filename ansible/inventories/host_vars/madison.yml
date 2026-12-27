@@ -1,0 +1,11 @@
+# Node name in the cluster is still pve-madison (rename pending).
+
+# Raw disks handed to VMs by-id. An API token can't attach host devices (only
+# root@pam can), so tofu creates the VM and proxmox.yml attaches these.
+proxmox_passthrough_disks:
+  # TrueNAS pool disk. Temporary 4TB until the replacement 12TB arrives;
+  # swap it in TrueNAS first (zpool replace), then update this entry.
+  - vmid: 200
+    slot: scsi1
+    disk: ata-WDC_WD40EFRX-68WT0N0_WD-WCC4E1401696
+    serial: WD-WCC4E1401696

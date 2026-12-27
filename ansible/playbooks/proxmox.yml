@@ -1,0 +1,42 @@
+# Configure Proxmox nodes: attach passthrough disks to VMs.
+#
+# SMART alerts need nothing here: smartd's default DEVICESCAN already watches
+# every disk on the host (passthrough ones included) and mails root, which
+# Proxmox forwards through its mail-to-root notification target.
+#
+# Usage:
+#   ansible-playbook -i ansible/inventories/infra.yml ansible/playbooks/proxmox.yml
+- name: Configure Proxmox nodes
+  hosts: proxmox
+  gather_facts: false
+
+  tasks:
+    - name: Check passthrough disks exist
+      ansible.builtin.stat:
+        path: "/dev/disk/by-id/{{ item.disk }}"
+      loop: "{{ proxmox_passthrough_disks | default([]) }}"
+      loop_control:
+        label: "{{ item.disk }}"
+      register: passthrough_disk_stats
+      failed_when: not passthrough_disk_stats.stat.exists
+
+    - name: Read VM configs
+      ansible.builtin.command: "qm config {{ item.vmid }}"
+      loop: "{{ proxmox_passthrough_disks | default([]) }}"
+      loop_control:
+        label: "{{ item.vmid }}"
+      register: passthrough_vm_configs
+      changed_when: false
+      check_mode: false # read-only, so --check can show what would be attached
+
+    # Hot-plugs into a running VM (disk hotplug is on by default)
+    - name: Attach passthrough disks
+      ansible.builtin.command: >-
+        qm set {{ item.item.vmid }} -{{ item.item.slot }}
+        /dev/disk/by-id/{{ item.item.disk }},serial={{ item.item.serial }}
+      loop: "{{ passthrough_vm_configs.results }}"
+      loop_control:
+        label: "{{ item.item.vmid }} {{ item.item.slot }} {{ item.item.disk }}"
+      when: >-
+        (item.item.slot ~ ': /dev/disk/by-id/' ~ item.item.disk ~ ',')
+        not in item.stdout
