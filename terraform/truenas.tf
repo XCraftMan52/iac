@@ -73,6 +73,11 @@ resource "proxmox_virtual_environment_vm" "truenas" {
     bridge = var.proxmox_bridge
   }
 
+  # The default std VGA shows only vertical stripes in the console under OVMF
+  vga {
+    type = "virtio"
+  }
+
   operating_system {
     type = "l26"
   }
