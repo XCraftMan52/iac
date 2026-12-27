@@ -33,6 +33,12 @@ variable "proxmox_bridge" {
   default     = "vmbr0"
 }
 
+variable "truenas_iso_url" {
+  description = "TrueNAS Community Edition ISO (https://www.truenas.com/download-truenas-community-edition/)"
+  type        = string
+  default     = "https://download.sys.truenas.net/TrueNAS-SCALE-Goldeye/25.10.10/TrueNAS-SCALE-25.10.10.iso"
+}
+
 variable "talos_version" {
   description = "Talos Linux version to install"
   type        = string
