@@ -1,6 +1,6 @@
 services:
   portfolio-website:
-    image: ghcr.io/xcraftman52/portfolio-website:latest@sha256:93090a0ab0a274977022685bf45f74c7bd9c984ed12d016ebf83b47481ecc8cc
+    image: ghcr.io/xcraftman52/portfolio-website:latest@sha256:2059a721c820d50b64e088ad9f8588fa743c6aa663126e4bfd416d13f92f820c
     container_name: portfolio-website
     env_file: .env
     labels:
