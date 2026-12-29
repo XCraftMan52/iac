@@ -18,6 +18,15 @@ services:
     environment:
       # Machine learning runs on docker-2, which has the GPU (docker/docker-2/immich-ml).
       - IMMICH_MACHINE_LEARNING_URL=http://10.32.100.43:3003
+      # Email notifications. SMTP_* come from Infisical /shared/smtp (imported
+      # into /docker-1/immich). Settings set here are locked in the admin UI.
+      - IMMICH_CONFIG_NOTIFICATIONS_SMTP_ENABLED=true
+      - IMMICH_CONFIG_NOTIFICATIONS_SMTP_FROM=Immich <${SMTP_FROM:?import /shared/smtp in Infisical}>
+      - IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_HOST=${SMTP_HOST:?import /shared/smtp in Infisical}
+      - IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_PORT=${SMTP_PORT:?import /shared/smtp in Infisical}
+      - IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_SECURE=false # STARTTLS on 587
+      - IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_USERNAME=${SMTP_USERNAME:?import /shared/smtp in Infisical}
+      - IMMICH_CONFIG_NOTIFICATIONS_SMTP_TRANSPORT_PASSWORD=${SMTP_PASSWORD:?import /shared/smtp in Infisical}
     ports:
       - '2283:2283'
     depends_on:
